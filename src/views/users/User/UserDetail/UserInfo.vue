@@ -178,6 +178,19 @@ export default {
               })
             }
           }
+        },
+        {
+          title: this.$t('UpdateUKey'),
+          attrs: {
+            type: 'primary',
+            disabled: !vm.$hasPerm('users.change_user'),
+            label: this.$t('Update')
+          },
+          callbacks: {
+            click: function () {
+              window.open(`/core/auth/ukey/${vm.object.id}/bind/`, '_blank')
+            }
+          }
         }
       ],
       url: `/api/v1/users/users/${this.object.id}`,
